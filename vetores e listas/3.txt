@@ -1,0 +1,22 @@
+var vetor = [];
+var aux = 0;
+
+para (var i = 0; i < 10; i = i + 1) {
+    vetor[i] = (i * 37 + 13) % 100;
+}
+
+escreva("Vetor original:");
+escreva(vetor);
+
+para (var i = 0; i < 10; i = i + 1) {
+    para (var j = i + 1; j < 10; j = j + 1) {
+        se (vetor[i] > vetor[j]) {
+            aux = vetor[i];
+            vetor[i] = vetor[j];
+            vetor[j] = aux;
+        }
+    }
+}
+
+escreva("Vetor ordenado (crescente):");
+escreva(vetor);

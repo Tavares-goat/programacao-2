@@ -1,0 +1,30 @@
+numeros = []
+
+numeros.append(10)
+numeros.append(20)
+numeros.insert(0, 5)
+numeros.insert(2, 15)
+numeros.append(25)
+
+print("Lista após as inserções:", numeros)
+
+try:
+    busca = int(input("Digite um número inteiro para buscar na lista: "))
+    
+    if busca in numeros:
+        indice = numeros.index(busca)
+        print(f"O número {busca} foi encontrado no índice {indice}.")
+    else:
+        print(f"Aviso: O número {busca} não existe na lista.")
+except ValueError:
+    print("Por favor, digite um número inteiro válido.")
+
+valor_para_remover = busca
+
+if valor_para_remover in numeros:
+    numeros.remove(valor_para_remover)
+    print(f"O valor {valor_para_remover} foi removido com sucesso.")
+else:
+    print(f"O valor {valor_para_remover} não está na lista para ser removido.")
+
+print("Lista final:", numeros)

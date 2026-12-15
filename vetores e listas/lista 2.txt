@@ -1,0 +1,31 @@
+numeros = []
+
+numeros.append(10)
+numeros.append(30)
+numeros.insert(0, 5)
+numeros.insert(2, 20)
+numeros.append(40)
+
+print(f"Lista atual: {numeros}")
+print("-" * 30)
+
+busca = int(input("Digite um número para buscar na lista: "))
+if busca in numeros:
+    indice = numeros.index(busca)
+    print(f"O número {busca} foi encontrado no índice {indice}.")
+else:
+    print(f"Aviso: O número {busca} não existe na lista.")
+
+print("-" * 30)
+
+escolha = int(input("Digite um número da lista que deseja remover: "))
+if escolha in numeros:
+    posicao = numeros.index(escolha)
+    print(f"O número {escolha} está na posição {posicao}.")
+    
+    valor_excluido = numeros.pop(posicao)
+    
+    print(f"Valor excluído com sucesso: {valor_excluido}")
+    print(f"Lista final: {numeros}")
+else:
+    print("Aviso: O número escolhido não está na lista para ser removido.")

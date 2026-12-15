@@ -1,0 +1,18 @@
+var vetor = [];
+var contadorPares = 0;
+
+para (var i = 0; i < 20; i = i + 1) {
+    vetor[i] = (i * 37 + 13) % 100;
+}
+
+para (var i = 0; i < 20; i = i + 1) {
+    se (vetor[i] % 2 == 0) {
+        contadorPares = contadorPares + 1;
+    }
+}
+
+escreva("Vetor gerado:");
+escreva(vetor);
+
+escreva("Quantidade de valores pares:");
+escreva(contadorPares);

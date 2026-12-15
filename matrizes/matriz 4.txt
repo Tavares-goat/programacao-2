@@ -1,0 +1,17 @@
+var matriz = [
+    [15, 40, 75],
+    [55, 85, 30],
+    [90, 10, 45]
+];
+
+var j = 0;
+enquanto (j < 3) {
+    var soma = 0;
+    var i = 0;
+    enquanto (i < 3) {
+        soma = soma + matriz[i][j];
+        i = i + 1;
+    }
+    escreva(soma);
+    j = j + 1;
+}

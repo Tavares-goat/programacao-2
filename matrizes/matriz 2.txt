@@ -1,0 +1,8 @@
+var matriz = [
+    [15, 40, 75],
+    [55, 85, 30],
+    [90, 10, 45]
+];
+
+var soma = matriz[0][2] + matriz[1][1] + matriz[2][0];
+escreva(soma);

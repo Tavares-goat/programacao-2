@@ -1,0 +1,18 @@
+var vetor = [];
+var aux = 0;
+
+para (var i = 0; i < 8; i = i + 1) {
+    vetor[i] = (i * 37 + 13) % 100;
+}
+
+escreva("Vetor original:");
+escreva(vetor);
+
+para (var i = 0; i < 8 / 2; i = i + 1) {
+    aux = vetor[i];
+    vetor[i] = vetor[8 - 1 - i];
+    vetor[8 - 1 - i] = aux;
+}
+
+escreva("Vetor invertido:");
+escreva(vetor);

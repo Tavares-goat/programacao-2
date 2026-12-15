@@ -1,0 +1,49 @@
+m = []
+for i in range(3):
+    linha = []
+    for j in range(3):
+        valor = int(input(f"Digite o valor para a posição [{i}][{j}]: "))
+        linha.append(valor)
+    m.append(linha)
+
+print("\n--- Matriz Original ---")
+for linha in m:
+    print(linha)
+
+print("\n--- Buscar ---")
+i = int(input("Digite a linha para buscar (0 a 2): "))
+j = int(input("Digite a coluna para buscar (0 a 2): "))
+print(f"Valor na posição [{i}][{j}]: {m[i][j]}")
+
+print("\n--- Alterar ---")
+i = int(input("Digite a linha para alterar (0 a 2): "))
+j = int(input("Digite a coluna para alterar (0 a 2): "))
+x = int(input("Digite o novo valor: "))
+m[i][j] = x
+
+print("Matriz após alteração:")
+for linha in m:
+    print(linha)
+
+print("\n--- Deletar ---")
+i = int(input("Digite a linha para deletar (0 a 2): "))
+j = int(input("Digite a coluna para deletar (0 a 2): "))
+m[i][j] = None
+
+print("Matriz após a exclusão (None):")
+for linha in m:
+    print(linha)
+
+soma_principal = 0
+soma_secundaria = 0
+
+for i in range(3):
+    if m[i][i] is not None:
+        soma_principal += m[i][i]
+        
+    if m[i][2 - i] is not None:
+        soma_secundaria += m[i][2 - i]
+
+print("\n--- Somas das Diagonais ---")
+print(f"Soma da diagonal principal: {soma_principal}")
+print(f"Soma da diagonal secundária: {soma_secundaria}")
