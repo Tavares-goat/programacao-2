@@ -1,0 +1,25 @@
+estoque = {
+    "maca": 10,
+    "banana": 25,
+    "manga": 15
+}
+print(estoque)
+
+estoque["uva"] = 30
+estoque["maca"] = 12
+print(estoque)
+
+busca = input("Fruta: ").strip().lower()
+if busca in estoque:
+    print(busca, estoque[busca])
+else:
+    print("Não existe")
+
+removida = estoque.pop("manga")
+print(removida)
+print(estoque)
+
+for fruta, qtd in estoque.items():
+    print(fruta, qtd)
+
+print(sum(estoque.values()))

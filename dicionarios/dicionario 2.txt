@@ -1,0 +1,148 @@
+def cadastrar_aluno(turma):
+    matricula = input("Matrícula: ")
+    
+    for aluno in turma:
+        if aluno['matricula'] == matricula:
+            print(f"[ERRO] Matrícula '{matricula}' já cadastrada.")
+            return
+
+    nome = input("Nome: ")
+    idade = int(input("Idade: "))
+    curso = input("Curso: ")
+    modulo = int(input("Módulo (1 a 8): "))
+    materia_preferida = input("Matéria preferida: ")
+
+    novo_aluno = {
+        'matricula': matricula,
+        'nome': nome,
+        'idade': idade,
+        'curso': curso,
+        'modulo': modulo,
+        'materia_preferida': materia_preferida
+    }
+    
+    turma.append(novo_aluno)
+    print("[OK] Aluno cadastrado com sucesso.")
+
+
+def consultar_aluno(turma):
+    if not turma:
+        print("[AVISO] Turma vazia.")
+        return
+        
+    matricula = input("Matrícula para consulta: ")
+    for aluno in turma:
+        if aluno['matricula'] == matricula:
+            print(f"[OK] Matrícula: {aluno['matricula']} | Nome: {aluno['nome']} | Idade: {aluno['idade']} | Curso: {aluno['curso']} | Módulo: {aluno['modulo']} | Matéria: {aluno['materia_preferida']}")
+            return
+            
+    print(f"[ERRO] Aluno '{matricula}' não encontrado.")
+
+
+def atualizar_aluno(turma):
+    if not turma:
+        print("[AVISO] Turma vazia.")
+        return
+        
+    matricula = input("Matrícula para atualizar: ")
+    for aluno in turma:
+        if aluno['matricula'] == matricula:
+            aluno['nome'] = input("Novo nome: ")
+            aluno['idade'] = int(input("Nova idade: "))
+            aluno['curso'] = input("Novo curso: ")
+            aluno['modulo'] = int(input("Novo módulo (1 a 8): "))
+            aluno['materia_preferida'] = input("Nova matéria preferida: ")
+            print("[OK] Aluno atualizado com sucesso.")
+            return
+            
+    print(f"[ERRO] Aluno '{matricula}' não encontrado.")
+
+
+def excluir_aluno(turma):
+    if not turma:
+        print("[AVISO] Turma vazia.")
+        return
+        
+    matricula = input("Matrícula para excluir: ")
+    for i, aluno in enumerate(turma):
+        if aluno['matricula'] == matricula:
+            turma.pop(i)
+            print("[OK] Aluno excluído com sucesso.")
+            return
+            
+    print(f"[ERRO] Aluno '{matricula}' não encontrado.")
+
+
+def listar_alunos(turma):
+    if not turma:
+        print("[AVISO] Turma vazia.")
+        return
+        
+    print("1. Nome\n2. Idade\n3. Módulo")
+    opcao = input("Ordenar por: ")
+    
+    if opcao == '1':
+        turma_ordenada = sorted(turma, key=lambda x: x['nome'].lower())
+    elif opcao == '2':
+        turma_ordenada = sorted(turma, key=lambda x: x['idade'])
+    elif opcao == '3':
+        turma_ordenada = sorted(turma, key=lambda x: x['modulo'])
+    else:
+        print("[ERRO] Opção inválida. Exibindo na ordem original.")
+        turma_ordenada = turma
+
+    for aluno in turma_ordenada:
+        print(f"Matrícula: {aluno['matricula']} | Nome: {aluno['nome']} | Idade: {aluno['idade']} | Curso: {aluno['curso']} | Módulo: {aluno['modulo']} | Matéria: {aluno['materia_preferida']}")
+
+
+def resumir_turma(turma):
+    if not turma:
+        print("[AVISO] Turma vazia.")
+        return
+        
+    total = len(turma)
+    media = sum(a['idade'] for a in turma) / total
+    mais_novo = min(turma, key=lambda x: x['idade'])
+    mais_velho = max(turma, key=lambda x: x['idade'])
+    
+    contagem = {i: 0 for i in range(1, 9)}
+    for aluno in turma:
+        mod = aluno['modulo']
+        if mod in contagem:
+            contagem[mod] += 1
+            
+    print(f"[OK] Total de alunos: {total}")
+    print(f"[OK] Média de idade: {media:.1f}")
+    print(f"[OK] Mais novo: {mais_novo['nome']} ({mais_novo['idade']})")
+    print(f"[OK] Mais velho: {mais_velho['nome']} ({mais_velho['idade']})")
+    
+    for mod, qtd in contagem.items():
+        print(f"[OK] Módulo {mod}: {qtd} aluno(s)")
+
+
+def main():
+    turma = []
+    while True:
+        print("\n1. Cadastrar\n2. Consultar\n3. Atualizar\n4. Excluir\n5. Listar\n6. Resumir\n0. Sair")
+        opcao = input("Opção: ")
+        
+        if opcao == '1':
+            cadastrar_aluno(turma)
+        elif opcao == '2':
+            consultar_aluno(turma)
+        elif opcao == '3':
+            atualizar_aluno(turma)
+        elif opcao == '4':
+            excluir_aluno(turma)
+        elif opcao == '5':
+            listar_alunos(turma)
+        elif opcao == '6':
+            resumir_turma(turma)
+        elif opcao == '0':
+            break
+        else:
+            print("[ERRO] Opção inválida.")
+
+
+if __name__ == "__main__":
+    main()
